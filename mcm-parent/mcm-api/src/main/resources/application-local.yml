@@ -1,0 +1,22 @@
+server:
+  port: 8081
+
+spring:
+
+  mongodb:
+    host: localhost
+    port: 27017
+    username: mcm
+    password: 67MYF6QwQQkiLACmnH
+
+  elasticsearch:
+    port: 9200
+    host: localhost
+
+keycloak: 
+  #Urls for Account onboarding
+  auth-server-url: http://localhost:8085/keycloak
+  client-secret: ZX8G3H438Q2sPvAK3cU6BsCXMrnmQebp
+  admin:
+    username: admin@mcm.com
+    password: admin123

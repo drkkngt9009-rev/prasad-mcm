@@ -1,0 +1,8 @@
+*.classpath
+*.factorypath
+/izo-mcn-common/.mvn
+*.project
+.settings
+target
+.idea
+*.log

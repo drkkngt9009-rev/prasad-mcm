@@ -1,0 +1,109 @@
+server:
+  port: 9091
+
+  # graceful shutdown makes sure we have time to finnish any ongoing rest requests before terTestting
+  # default value will be 30s before terTestting
+  shutdown: graceful
+
+  # Keystore and truststore entries
+  ssl:
+    enabled: false
+    key-store-type: PKCS12
+    key-store: "classpath:keystore/mcn-keystore.p12"
+    key-store-password: mcn
+    key-alias: mcn
+
+  servlet:
+    context-path: /api
+
+#TrustStore properties
+trust.store: "classpath:keystore/mcn-truststore.p12"
+trust.store.password: mcn
+master.key.file: "classpath:keystore/master-key.txt"
+
+logging:
+  include-application-name: true
+  config: classpath:log4j2-config.xml
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+
+spring:
+  threads:
+    virtual:
+      enabled: true #To enable virtual threads in Spring Boot 3.2 we just need to set this property
+  application:
+    name: mcm-api
+
+  mongodb:
+    host: mongodb
+    port: 27017
+    username: mcm
+    password: 67MYF6QwQQkiLACmnH
+    database: mcm
+    keyVault: mcm.keyVault
+    auto-index-creation: true
+    replicaSetName: rs0
+
+  elasticsearch:
+    port: 9200
+    host: elasticsearch
+    cluster-name: mcm
+    auto-index-creation: true
+    username: elastic
+    password: aibooci2TaeXoh3t
+    maxAge: 30d
+    shardSize: 50gb
+    deleteAge: 365d
+    timeout:
+      connect: 10
+      socket: 120
+
+  jackson:
+    serialization:
+      fail-on-empty-beans: false
+
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 1MB
+      max-request-size: 2MB
+
+springdoc:
+  api-docs:
+    path: /mcm-docs
+  swagger-ui:
+    path: /mcm-docs/mcm.html
+
+ses:
+  senderEmail: dinesh.p@revdau.com
+  emailTemplate: MCM_TEMPLATE
+  region :
+  accessKey :
+  secretKey :
+
+#All the below timeout values are in seconds
+http:
+  socketTimeout: 910
+  connectTimeout: 30
+  timeToLive: 920
+
+keycloak:
+  auth-server-url: http://keycloak:8080/keycloak
+  realm: mcm
+  client-id: mcm
+  client-secret: ZX8G3H438Q2sPvAK3cU6BsCXMrnmQebp
+  admin:
+    username: admin@mcm.com
+    password: admin123
+
+cur:
+  s3Bucket: mcm-cur-{acctId}
+  s3Prefix: mcm
+  s3Region: us-east-1
+  reportName: mcm-cur-report
+  curRegion: us-east-1
+  
